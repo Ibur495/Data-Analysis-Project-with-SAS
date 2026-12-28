@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-28T07:10:37.835290Z",
+  "_captured_run_id": "r_c8a7bda1a9eb48e6ba54e029c832d4cd",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ADDRESS has 4 observations and 10 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

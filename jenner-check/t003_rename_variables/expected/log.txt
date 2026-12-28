@@ -1,0 +1,62 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /**Learn how to rename variables in data sets**/
+5
+6          Data student_score;
+7            Input name $ gender $ score1 score2;
+8          Datalines;
+15         ;
+16         Run;
+
+NOTE: The data set WORK.STUDENT_SCORE has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18
+19         Data new_student1;
+20           Set student_score;
+21           Rename gender=sex;
+22           If name='Jack' then gender='M';
+23         Run;
+
+NOTE: There were 6 observations read from the data set WORK.STUDENT_SCORE.
+NOTE: The data set WORK.NEW_STUDENT1 has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+24
+25
+26         Data new_student2;
+27           Set student_score (rename=(gender=sex));
+28           If name='Jack' then sex='M';
+29         Run;
+
+NOTE: There were 6 observations read from the data set WORK.STUDENT_SCORE.
+NOTE: The data set WORK.NEW_STUDENT2 has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+30
+31
+32
+33         Data new_student3 (rename=(gender=sex));
+34           Set student_score;
+35           If name='Jack' then gender='M';
+36          Run;
+
+NOTE: There were 6 observations read from the data set WORK.STUDENT_SCORE.
+NOTE: The data set WORK.NEW_STUDENT3 has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

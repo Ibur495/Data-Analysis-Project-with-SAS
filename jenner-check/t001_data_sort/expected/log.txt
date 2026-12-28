@@ -1,0 +1,80 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*****sort data sets*****/
+5
+6          Data Churn;
+7          Input ID_NUM BILL_DATE CHURN_DATE: mmddyy10. CHURN_IND $ CURR_CHARGE_AMT PAST_DUE_AMT;
+8          format BILL_DATE CHURN_DATE date9.;
+9          Datalines;
+19         ;
+20         Run;
+
+NOTE: The data set WORK.CHURN has 9 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21
+22         PROC sort data=Churn out= churn1;
+23           by BILL_DATE Descending CHURN_DATE;
+24         Run;
+NOTE: There were 9 observations read from the data set WORK.CHURN.
+NOTE: The data set WORK.CHURN1 has 9 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26
+27         Data sot;
+28           Input id $ name $ grade;
+29         Cards;
+36         ;
+37         Run;
+
+NOTE: The data set WORK.SOT has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+38
+39         PROC sort data=sot out= byd;
+40           By id;
+41         Run;
+NOTE: There were 6 observations read from the data set WORK.SOT.
+NOTE: The data set WORK.BYD has 6 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         /* Delete dup records */
+44         PROC sort data=sot out= newsot nodupkey;
+45          By descending id;
+46         Run;
+NOTE: There were 6 observations read from the data set WORK.SOT.
+NOTE: 3 observations with duplicate key values were deleted.
+NOTE: The data set WORK.NEWSOT has 3 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47
+48         PROC sort data=sot out=newsot1 noduprec;
+49          By descending id name;
+50         Run;
+NOTE: There were 6 observations read from the data set WORK.SOT.
+NOTE: 1 duplicate observations were deleted.
+NOTE: The data set WORK.NEWSOT1 has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_rename_variables",
+  "source_file": "Rename variables.sas",
+  "source_blob_sha": "986686ff896330891c1957c73b75643b1ec92464",
+  "source_commit": "58b999b3eb0e33e4792ff39c9e8bef611d7a5598",
+  "notes": "Three ways to rename (RENAME statement, RENAME= on SET, RENAME= on DATA); script unmodified."
+}

@@ -1,0 +1,37 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /****learn data type and format*****/
+5
+6          DATA work.Salary;
+7              INPUT ID  $9.  Year Salary  Tax;
+8              FORMAT Salary Tax dollar10.;
+9          DATALINES;
+18         ;
+19         RUN;
+
+NOTE: The data set WORK.SALARY has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         /****learn data type, format and informat*****/
+22         DATA employee;
+23           INFORMAT fname lname $16.;
+24           INFORMAT income 12.1;
+25           INFORMAT BOD 8.;
+26           INPUT fname $ lname $ BOD income;
+27           FORMAT income dollar10.;
+28         DATALINES;
+33         ;
+34         RUN;
+
+NOTE: The data set WORK.EMPLOYEE has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

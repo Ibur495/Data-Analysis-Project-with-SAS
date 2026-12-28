@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_character_functions",
+  "source_file": "Data Step Character functions.sas",
+  "source_blob_sha": "adaef55c165a0e48a50f50e548877550cdd3bfcc",
+  "source_commit": "58b999b3eb0e33e4792ff39c9e8bef611d7a5598",
+  "notes": "SCAN, COMPBL, CATX, SUBSTR, INDEX on inline data; script unmodified."
+}
