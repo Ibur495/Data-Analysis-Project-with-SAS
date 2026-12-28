@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_subset_conditions",
+  "source_file": "Subset data based on conditions.sas",
+  "source_blob_sha": "fffd99bcd6f45d4a875f00ffb53cdafe4d1cbda4",
+  "source_commit": "58b999b3eb0e33e4792ff39c9e8bef611d7a5598",
+  "notes": "Subsetting IF, WHERE, DELETE with KEEP/DROP; script unmodified."
+}

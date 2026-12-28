@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_merge_label_format_freq",
+  "source_file": "Data_preparation.sas",
+  "source_blob_sha": "03d95a0dc274f1bfc71312e86cf4c9f0246f9184",
+  "source_commit": "58b999b3eb0e33e4792ff39c9e8bef611d7a5598",
+  "notes": "Lines from \"joining and Mergning\" to the end of Data_preparation.sas (merges, labels, PROC FORMAT, PROC FREQ); the xlsx import/export steps and the PROC EXPORT block that need the author's local folders are not included. Remaining code unmodified."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_type_and_format",
+  "source_file": "Data type and format.sas",
+  "source_blob_sha": "3b2e4eec7cb327d6dd368053e6e6e3868c516f7b",
+  "source_commit": "58b999b3eb0e33e4792ff39c9e8bef611d7a5598",
+  "notes": "INFORMAT/FORMAT with dollar10.; script unmodified."
+}

@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-28T07:10:37.837081Z",
+  "_captured_run_id": "r_1414bc0672d74aa6b2f5c3942b1dd53c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.A has 5 observations and 3 variables.",
+    "NOTE: The data set WORK.B has 4 observations and 3 variables.",
+    "NOTE: The data set WORK.A has 5 observations and 3 variables.",
+    "NOTE: The data set WORK.B has 4 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

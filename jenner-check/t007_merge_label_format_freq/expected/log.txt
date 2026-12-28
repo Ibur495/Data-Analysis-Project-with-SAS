@@ -1,0 +1,320 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* joining and Mergning in SAS*/
+5
+6
+7          /* Create data set*/
+8          Data A;
+9          Input ID Name$ Height;
+10         cards;
+16         ;
+17         run;
+
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19         Data B;
+20         Input ID Name$ Weight;
+21         cards;
+26         ;
+27         run;
+
+NOTE: The data set WORK.B has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28
+29         proc sort data=a;
+30         by id;
+31         run;
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         proc sort data=b;
+34         by id;
+35         run;
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37
+38         data dummy;
+39         merge a (in=x) b(in=y);
+40         by id;
+41         a = x;
+42         b = y;
+43         run;
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.DUMMY has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44
+45         /* 19.data Merging/blending*/
+46
+47         data abmerge;
+48         merge a (in=x)b(in=y);
+49         by id;
+50         a=x;
+51         b=y;
+52         run;
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.ABMERGE has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+53
+54         /* 20.Inner Join*/
+55
+56
+57         proc sort data=a;
+58         by id;
+59         run;
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         proc sort data=b;
+62         by id;
+63         run;
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+64
+65         data innerjoin;
+66
+67         merge a(in=x)b(in=y);
+68         by id;
+69         if x and y;
+70         run;
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.INNERJOIN has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+71
+72
+73         /*21.lef join */
+74
+75         proc sort data=a;
+76         by id;
+77         run;
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+78
+79         proc sort data=b;
+80         by id;
+81         run;
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82
+83         data leftjoin;
+84         merge a (in=x)b(in=y);
+85         by id;
+86         if x;
+87         run;
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.LEFTJOIN has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+88
+89
+90         /* 22.right join */
+91
+92         proc sort data=a;
+93         by id;
+94         run;
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: The data set WORK.A has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         proc sort data=b;
+97         by id;
+98         run;
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.B has 4 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+99
+100        data rightjoin;
+101        merge a(in=x)b(in=y);
+102        by id;
+103        if y;
+104        run;
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.RIGHTJOIN has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+105
+106
+107        /* 23.union in SAS*/
+108
+109        data uniondata;
+110        set a b;
+111        run;
+
+NOTE: There were 5 observations read from the data set WORK.A.
+NOTE: There were 4 observations read from the data set WORK.B.
+NOTE: The data set WORK.UNIONDATA has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+112
+113        /*Data Lebeling in SAS*/
+114
+115        DATA auto ;
+116          INPUT make $  mpg rep78 weight foreign ;
+117        CARDS;
+144        ;
+145        RUN;
+
+NOTE: The data set WORK.AUTO has 26 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146        PROC CONTENTS DATA=auto;
+147        RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148
+149
+150        data Auto3;
+151        set Auto;
+152        label rep78='1978 Repair Record'
+153              mpg='Miles Per Gallon'
+154              foreign='Where Car was Made'
+155              ;
+156        run;
+
+NOTE: There were 26 observations read from the data set WORK.AUTO.
+NOTE: The data set WORK.AUTO3 has 26 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+157
+158        proc contents data=Auto3;
+159        run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160
+161        proc means data=Auto3;
+162        run;
+NOTE: There were 26 observations read from the data set WORK.AUTO3.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+163
+164        Proc Format;
+165        Value forgnf 0="dm"
+166                      1="fn" ;
+167
+168        value $makef   "AMC" ="American Motors"
+169                        "Buick"  ="Buick (GM)"
+170                        "Cad."   ="Cadillac (GM)"
+171                        "Chev."  ="Chevrolet (GM)"
+172                        "Datsun" ="Datsun (Nissan)";
+173
+174        run;
+NOTE: Format FORGNF has been output.
+NOTE: Format $MAKEF has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+175
+176        proc FREQ data=auto3;
+177        format foreign forgnf.
+178        make    $makef.;
+179        Tables foreign make;
+180        run;
+NOTE: There were 26 observations read from the data set WORK.AUTO3.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+181
+182
+183
+184
+185
+186

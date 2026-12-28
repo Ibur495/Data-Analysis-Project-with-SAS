@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_sort",
+  "source_file": "Data Sort.sas",
+  "source_blob_sha": "206647e7a8186f8c8641fe3186b681017ce93146",
+  "source_commit": "58b999b3eb0e33e4792ff39c9e8bef611d7a5598",
+  "notes": "PROC SORT with DESCENDING, NODUPKEY, NODUPREC on inline data; script unmodified."
+}

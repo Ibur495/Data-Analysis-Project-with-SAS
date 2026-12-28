@@ -1,0 +1,60 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /**conditionally subsetting data set**/
+5          data allstudent;
+6            input id $ English Math;
+7          datalines;
+12         ;
+13         run;
+
+NOTE: The data set WORK.ALLSTUDENT has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         DATA student1;
+16          set allstudent;
+17          If English>60 and Math>60;
+18          /*If  English>60 and Math>60 then output; */
+19         RUN;
+
+NOTE: There were 4 observations read from the data set WORK.ALLSTUDENT.
+NOTE: The data set WORK.STUDENT1 has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+20
+21         DATA student2;
+22           set allstudent;
+23           where English>60;
+24           keep id  English;
+25         RUN;
+
+NOTE: There were 3 observations read from the data set WORK.ALLSTUDENT.
+      WHERE English>60;
+NOTE: The data set WORK.STUDENT2 has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+26
+27         DATA student3;
+28            set allstudent;
+29            If math>70 then delete;
+30            drop English;
+31         RUN;
+
+NOTE: There were 4 observations read from the data set WORK.ALLSTUDENT.
+NOTE: The data set WORK.STUDENT3 has 2 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
